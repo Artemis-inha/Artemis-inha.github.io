@@ -1,0 +1,222 @@
+/* Keep the lab's Just the Docs typography, sidebar and breakpoints. */
+.art-teaching, .art-gallery {
+  --art-border: #e7e7ed;
+  --art-muted: #666475;
+  --art-link: #6042ce;
+  font-size: max(1rem, 16px);
+}
+
+.main-content :is(.art-teaching, .art-gallery) h1 {
+  margin: 0;
+  padding-bottom: 1.35rem;
+  font-weight: 400;
+  letter-spacing: -.025em;
+}
+.main-content :is(.art-teaching, .art-gallery) h2 {
+  margin: 0;
+  font-size: 1.25em !important;
+  letter-spacing: -.018em;
+  line-height: 1.3;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.art-teaching a:focus-visible, .art-gallery :is(a, button):focus-visible {
+  outline: 3px solid #7253ed;
+  outline-offset: 3px;
+}
+.art-link {
+  display: inline-flex;
+  gap: .42em;
+  align-items: center;
+  color: var(--art-link);
+  min-height: 2rem;
+  font-size: .9375em;
+  font-weight: 500;
+  text-underline-offset: .22em;
+}
+.art-link:hover { text-decoration: underline; }
+.art-link svg, .art-expand svg, .art-viewer button svg {
+  width: 1.1em;
+  height: 1.1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.art-course, .art-entry {
+  border-top: 1px solid var(--art-border);
+  align-items: center;
+}
+.art-course {
+  display: flex;
+  justify-content: space-between;
+  padding: 1.65rem 0;
+  gap: 1rem;
+}
+.main-content .art-course h2 + p {
+  margin: .35rem 0 0;
+  color: var(--art-muted);
+  font-size: .9375em;
+}
+.art-resources {
+  display: flex;
+  gap: .5rem 1.35rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.art-projects {
+  background: #f4f1ff;
+  border: 1px solid #e5dfff;
+  border-radius: .35rem;
+  padding: .25rem .68rem;
+}
+.art-projects:hover { background: #eae5ff; text-decoration: none; }
+
+/* Make room for the project summaries while keeping the original sidebar. */
+@media (min-width: 66.5rem) {
+  .side-bar + .main:has(.art-gallery:not([hidden])) { max-width: min(58rem, calc(50% + 15rem)); }
+}
+body:has(.art-gallery:not([hidden])) #site-nav a[href$="/Teaching.html"] {
+  font-weight: 600;
+  background-image: linear-gradient(-90deg, #ebeef5, transparent);
+}
+.art-breadcrumb, .art-end {
+  display: flex;
+  align-items: center;
+  color: var(--art-muted);
+  gap: .75rem;
+}
+.art-breadcrumb { margin-bottom: .4rem; font-size: .9375em; }
+.art-breadcrumb .art-link { font-size: 1em; }
+.art-breadcrumb span { color: #aaa7b5; }
+.art-entry {
+  display: grid;
+  grid-template-columns: 38% minmax(0,1fr);
+  gap: clamp(1.35rem, 2.3vw, 2rem);
+  padding: 1.85rem 0;
+}
+.main-content .art-copy h2 + p {
+  margin: .6rem 0 .45rem;
+  line-height: 1.6;
+  color: #504f5a;
+}
+.art-copy p span { display: block; }
+.art-end {
+  border-top: 1px solid var(--art-border);
+  padding-top: 1.2rem;
+  justify-content: space-between;
+}
+
+/* Project media */
+.art-media { position: relative; min-width: 0; }
+.art-gallery button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  color: inherit;
+}
+.art-gallery .art-zoom {
+  position: relative;
+  display: block;
+  width: 100%;
+  line-height: 0;
+  border-radius: .4rem;
+  overflow: hidden;
+  background: white;
+  cursor: zoom-in;
+  box-shadow: 0 0 0 1px #dfdfe8;
+}
+.art-zoom:hover { box-shadow: 0 0 0 2px #b8acee; }
+.art-zoom :is(video, img) {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  max-height: 15rem;
+}
+.art-zoom video:not([poster]) { aspect-ratio: 16/10; }
+.art-zoom .art-legend + img { max-height: 12.25rem; margin-bottom: .5rem; }
+.art-expand, .art-gallery .art-motion:not([hidden]) {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  border-radius: 50%;
+  height: 1.95rem;
+  width: 1.95rem;
+  bottom: .55rem;
+  background: rgb(22 21 34 / 74%);
+  color: white;
+}
+.art-expand { right: .55rem; }
+.art-motion { left: .55rem; }
+.art-motion svg { width: 1rem; height: 1rem; }
+.art-motion:not(.playing) .art-pause, .art-motion.playing .art-play { display: none; }
+@media (hover: hover) {
+  .art-media:not(:hover):not(:focus-within) :is(.art-expand, .art-motion.playing) { opacity: 0; }
+}
+.art-legend {
+  display: flex;
+  justify-content: center;
+  gap: 1em;
+  color: #373640;
+  font-size: .8125em;
+  line-height: 1.5;
+  margin: .5em auto;
+}
+.art-legend span::before {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: 1em;
+  margin-right: .3em;
+  border-top: 2px solid #282828;
+}
+.art-legend span:nth-child(2)::before { border-top: 2px dashed #919191; }
+.art-legend span:last-child::before { border-color: #244d8b; }
+.art-gallery .art-viewer {
+  background: white;
+  color: #27262b;
+  border: 0;
+  padding: 0;
+  width: min(94vw, 62rem);
+  max-height: 94dvh;
+  border-radius: .6rem;
+  margin: auto;
+}
+.art-viewer::backdrop { background: rgb(15 14 22 / 70%); }
+body:has(.art-viewer[open]) { overflow: hidden; }
+.art-viewer-header {
+  padding: .65rem .75rem .65rem 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-weight: 600;
+}
+.art-viewer-header button { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; }
+.art-viewer-header button:hover { color: var(--art-link); }
+.art-stage :is(video, img) { display: block; width: 100%; max-height: 75dvh; object-fit: contain; }
+.art-stage .art-legend { font-size: 1em; }
+
+@media (min-width: 50rem) and (max-width: 59rem), (max-width: 40rem) {
+  .art-course { flex-direction: column; align-items: flex-start; gap: .55rem; padding: 1.25rem 0; }
+  .art-resources { gap: .35rem 1rem; }
+  .art-entry { grid-template-columns: 100%; gap: 1.25rem; }
+  .art-media { width: min(100%, 32rem); justify-self: center; }
+  .art-zoom :is(video, img) { max-height: none; }
+}
+@media (max-width: 31.24rem) {
+  .main-content .art-gallery h1 { font-size: clamp(1.65rem, 7vw, 2rem) !important; }
+  .main-content .art-gallery h2 { font-size: 1.15em !important; }
+  .art-copy p { letter-spacing: -.01em; }
+  .art-resources { column-gap: .8rem; }
+  .art-resources .art-link { font-size: .875em; }
+  .art-projects { padding: .25rem .5rem; }
+  .art-gallery .art-motion:not([hidden]), .art-expand { width: 2.3rem; height: 2.3rem; }
+  .art-legend { gap: .65em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.art-teaching, .art-gallery) { scroll-behavior: auto; }
+}

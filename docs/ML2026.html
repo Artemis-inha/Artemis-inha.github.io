@@ -1,0 +1,162 @@
+---
+title: Machine Learning Projects
+description: Ten final projects from the Fall 2026 Machine Learning course at Inha University.
+layout: default
+nav_exclude: true
+permalink: /docs/ML2026.html
+projects:
+  - team: 1
+    title: Cleaning Side-Scan Sonar
+    url: https://jungtaekim02.github.io/sss-image-refinement/
+    video: sonar.mp4
+    image: sonar.webp
+    alt: Side-scan sonar images before and after overlay detection and restoration.
+    lines:
+      - Overlays obscured 20% of sonar scans.
+      - The team cleaned and augmented scans.
+      - Ship mAP50 rose from 0.218 to 0.383.
+  - team: 6
+    title: Now You See Me
+    url: https://starrbbig.github.io/now-you-see-me/
+    video: corner.mp4
+    image: corner.webp
+    alt: A floor grid and a live signal trace warn of a pedestrian approaching a blind corner.
+    lines:
+      - Shadows reveal walkers at blind corners.
+      - A camera detected all 60 test approaches.
+      - Passersby could trigger false alarms.
+  - team: 4
+    title: Can Photos Match Dogs and Owners?
+    url: https://seungbinlee49-alt.github.io/mungshin-learning/
+    video: dogs.mp4
+    image: dogs.webp
+    alt: The app compares a portrait with photos of shelter dogs and displays its closest matches.
+    lines:
+      - The model ranked ten dogs per owner.
+      - It chose correctly in 22.29% of trials.
+      - The app matches selfies to shelter dogs.
+  - team: 9
+    title: Hexacopter Motor Fault Diagnosis
+    url: https://min-seochoi.github.io/sixsense/
+    video: hexacopter.mp4
+    image: hexacopter.webp
+    alt: Flight simulation and telemetry during simultaneous faults in two opposite motors.
+    lines:
+      - Training data contained no double faults.
+      - A random forest found 67.85% of pairs.
+      - Ridge regression identified 91.90%.
+  - team: 10
+    title: Aimbot Detection in FPS Games
+    url: https://ontarget-fps-research.chnan05951413.chatgpt.site
+    video: ontarget.mp4
+    image: ontarget.webp
+    alt: OnTarget records the movement of a player's aim in a custom Godot test environment.
+    lines:
+      - OnTarget measures aim before each shot.
+      - Recall reached 94.09% on GAN-Aimbots.
+      - It fell to 26.50% on BotScreen.
+  - team: 8
+    title: Typing Fingerprints
+    url: https://chlwodnjs33.github.io/typing-fingerprint/
+    video: typing.mp4
+    image: typing.webp
+    alt: A replay compares the timing of keystrokes and corrections from different phone users.
+    lines:
+      - Seven people typed on their own phones.
+      - A model tracked timing and corrections.
+      - It identified the typist 86% of the time.
+  - team: 5
+    title: CURVE for Lane Detection
+    url: https://ahnsh03.github.io/2026-2-CURVE/showcase/
+    video: curve.mp4
+    image: curve.webp
+    alt: A driving simulator shows the lane mask, predicted quality and priority for human review.
+    lines:
+      - CURVE flags lane errors within 30 m.
+      - It found 2.75× as many as random review.
+      - Retraining improved nighttime detection.
+  - team: 3
+    title: Task-Aware Bit Selection
+    url: https://nandamedic.github.io/task-aware-bit-selection/
+    image: patches.webp
+    alt: The boundary detection demo compares image patches chosen by a trained model, pixel variance and random sampling.
+    lines:
+      - Which image patches are worth sending?
+      - Boosted trees rank patches for each task.
+      - They beat random picks on three tasks.
+  - team: 7
+    title: What Makes a Space Feel Liminal?
+    url: https://chatelard25.github.io/Team-Feature/
+    video: liminal.mp4
+    image: liminal.webp
+    alt: The team highlights flat surfaces and long edges in indoor photographs and compares them with human unease ratings.
+    lines:
+      - 27 people rated 434 photos for unease.
+      - A model predicted scores from 20 cues.
+      - Empty space mattered beyond brightness.
+  - team: 2
+    title: Forecasting PM2.5 in Incheon
+    url: https://rsrf-inha.github.io/RSRF/
+    image: rsrf.svg
+    alt: A six-hour PM2.5 forecast from Guwol-dong compares observed levels with RSRF and a baseline during a surge.
+    lines:
+      - RSRF uses data from eight local stations.
+      - It forecasts PM2.5 up to six hours ahead.
+      - Mean absolute error fell 5.88% in surges.
+---
+<link rel="stylesheet" href="../assets/teaching/teaching.css">
+<div class="art-gallery">
+  <nav aria-label="Breadcrumb" class="art-breadcrumb">
+    <a class="art-link" href="Teaching.html">Teaching</a>
+    <span aria-hidden="true">/</span> Fall 2026
+  </nav>
+  <h1>Machine Learning Projects</h1>
+  {% for project in page.projects %}
+  <article class="art-entry" aria-labelledby="ml-team-{{ project.team }}">
+    <div class="art-media">
+      <button type="button" class="art-zoom" aria-label="Enlarge {{ project.title | escape }} preview" aria-haspopup="dialog">
+        {% if project.video %}
+        <video muted loop playsinline preload="none" aria-label="{{ project.alt | escape }}"
+          poster="../assets/teaching/ml-2026/{{ project.image }}" src="../assets/teaching/ml-2026/{{ project.video }}"></video>
+        {% else %}
+        {% if project.image == 'rsrf.svg' %}
+        <span class="art-legend"><span>Observed</span><span>Baseline</span><span>RSRF</span></span>
+        {% endif %}
+        <img loading="lazy" alt="{{ project.alt | escape }}" src="../assets/teaching/ml-2026/{{ project.image }}">
+        {% endif %}
+        <span class="art-expand" aria-hidden="true">
+          <svg viewBox="0 0 20 20"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg>
+        </span>
+      </button>
+      {% if project.video %}
+      <button type="button" class="art-motion" aria-label="Play {{ project.title | escape }} preview" hidden>
+        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path class="art-play" d="M5 3v14l12-7z"/>
+          <path class="art-pause" d="M4 3h4v14H4zm8 0h4v14h-4z"/>
+        </svg>
+      </button>
+      {% endif %}
+    </div>
+    <div class="art-copy">
+      <h2 id="ml-team-{{ project.team }}">{{ project.title | escape }}</h2>
+      <p>{% for line in project.lines %}<span>{{ line | escape }}</span> {% endfor %}</p>
+      <a class="art-link art-visit" href="{{ project.url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="Project page for {{ project.title | escape }} (new tab)">
+        <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M8 11.8a4 4 0 0 0 5.7-.05l3.1-3.1a4 4 0 0 0-5.65-5.65L9.4 4.75m2.6 3.4a4 4 0 0 0-5.7.05l-3.1 3.1a4 4 0 0 0 5.65 5.65l1.75-1.75"/></svg>
+        Project page
+      </a>
+    </div>
+  </article>
+  {% endfor %}
+  <div class="art-end">
+    <a class="art-link" href="Teaching.html">Teaching</a>
+    <a class="art-link" href="#top">Back to top</a>
+  </div>
+  <dialog class="art-viewer" aria-labelledby="art-viewer-title">
+    <div class="art-viewer-header">
+      <span id="art-viewer-title"></span>
+      <form method="dialog"><button type="submit" autofocus aria-label="Close preview"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M4 16 16 4"/></svg></button></form>
+    </div>
+    <div class="art-stage"></div>
+  </dialog>
+</div>
+<script defer src="../assets/teaching/ml-2026.js"></script>
