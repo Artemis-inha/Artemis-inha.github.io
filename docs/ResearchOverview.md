@@ -2,7 +2,7 @@
 title: Research
 nav_order: 2
 ---
-<p><img src="{{ '/assets/images/optimized/robots-750.webp' | relative_url }}" srcset="{{ '/assets/images/optimized/robots-750.webp' | relative_url }} 750w, {{ '/assets/images/optimized/robots-1500.webp' | relative_url }} 1500w" sizes="(max-width: 732px) calc(100vw - 2rem), 700px" width="700" height="220" alt="robots" decoding="async" fetchpriority="high" /></p>
+<p><img src="{{ '/assets/images/robots.jpg' | relative_url }}" width="700" height="220" alt="robots" decoding="async" fetchpriority="high" /></p>
 
 ## Overview
 
