@@ -1,4 +1,6 @@
 ---
+stylesheet: /assets/teaching/teaching.css
+preview_image: /assets/teaching/ml-2026/sonar.webp
 title: Machine Learning Projects
 description: Ten final projects from the Fall 2026 Machine Learning course at Inha University.
 layout: default
@@ -10,6 +12,8 @@ projects:
     url: https://jungtaekim02.github.io/sss-image-refinement/
     video: sonar.mp4
     image: sonar.webp
+    width: 800
+    height: 560
     alt: Side-scan sonar images before and after overlay detection and restoration.
     lines:
       - Overlays obscured 20% of sonar scans.
@@ -20,6 +24,8 @@ projects:
     url: https://starrbbig.github.io/now-you-see-me/
     video: corner.mp4
     image: corner.webp
+    width: 800
+    height: 316
     alt: A floor grid and a live signal trace warn of a pedestrian approaching a blind corner.
     lines:
       - Shadows reveal walkers at blind corners.
@@ -30,6 +36,8 @@ projects:
     url: https://seungbinlee49-alt.github.io/mungshin-learning/
     video: dogs.mp4
     image: dogs.webp
+    width: 800
+    height: 506
     alt: The app compares a portrait with photos of shelter dogs and displays its closest matches.
     lines:
       - The model ranked ten dogs per owner.
@@ -40,6 +48,8 @@ projects:
     url: https://min-seochoi.github.io/sixsense/
     video: hexacopter.mp4
     image: hexacopter.webp
+    width: 800
+    height: 506
     alt: Flight simulation and telemetry during simultaneous faults in two opposite motors.
     lines:
       - Training data contained no double faults.
@@ -50,6 +60,8 @@ projects:
     url: https://ontarget-fps-research.chnan05951413.chatgpt.site
     video: ontarget.mp4
     image: ontarget.webp
+    width: 640
+    height: 360
     alt: OnTarget records the movement of a player's aim in a custom Godot test environment.
     lines:
       - OnTarget measures aim before each shot.
@@ -60,6 +72,8 @@ projects:
     url: https://chlwodnjs33.github.io/typing-fingerprint/
     video: typing.mp4
     image: typing.webp
+    width: 800
+    height: 500
     alt: A replay compares the timing of keystrokes and corrections from different phone users.
     lines:
       - Seven people typed on their own phones.
@@ -70,6 +84,8 @@ projects:
     url: https://ahnsh03.github.io/2026-2-CURVE/showcase/
     video: curve.mp4
     image: curve.webp
+    width: 800
+    height: 490
     alt: A driving simulator shows the lane mask, predicted quality and priority for human review.
     lines:
       - CURVE flags lane errors within 30 m.
@@ -79,6 +95,8 @@ projects:
     title: Task-Aware Bit Selection
     url: https://nandamedic.github.io/task-aware-bit-selection/
     image: patches.webp
+    width: 1440
+    height: 800
     alt: The boundary detection demo compares image patches chosen by a trained model, pixel variance and random sampling.
     lines:
       - Which image patches are worth sending?
@@ -89,6 +107,8 @@ projects:
     url: https://chatelard25.github.io/Team-Feature/
     video: liminal.mp4
     image: liminal.webp
+    width: 720
+    height: 406
     alt: The team highlights flat surfaces and long edges in indoor photographs and compares them with human unease ratings.
     lines:
       - 27 people rated 434 photos for unease.
@@ -98,13 +118,14 @@ projects:
     title: Forecasting PM2.5 in Incheon
     url: https://rsrf-inha.github.io/RSRF/
     image: rsrf.svg
+    width: 1004
+    height: 750
     alt: A six-hour PM2.5 forecast from Guwol-dong compares observed levels with RSRF and a baseline during a surge.
     lines:
       - RSRF uses data from eight local stations.
       - It forecasts PM2.5 up to six hours ahead.
       - Mean absolute error fell 5.88% in surges.
 ---
-<link rel="stylesheet" href="../assets/teaching/teaching.css">
 <div class="art-gallery">
   <nav aria-label="Breadcrumb" class="art-breadcrumb">
     <a class="art-link" href="Teaching.html">Teaching</a>
@@ -116,13 +137,14 @@ projects:
     <div class="art-media">
       <button type="button" class="art-zoom" aria-label="Enlarge {{ project.title | escape }} preview" aria-haspopup="dialog">
         {% if project.video %}
-        <video muted loop playsinline preload="none" aria-label="{{ project.alt | escape }}"
+        <video muted loop playsinline preload="none" {% unless forloop.first %}loading="lazy"{% endunless %}
+          width="{{ project.width }}" height="{{ project.height }}" aria-label="{{ project.alt | escape }}"
           poster="../assets/teaching/ml-2026/{{ project.image }}" src="../assets/teaching/ml-2026/{{ project.video }}"></video>
         {% else %}
         {% if project.image == 'rsrf.svg' %}
         <span class="art-legend"><span>Observed</span><span>Baseline</span><span>RSRF</span></span>
         {% endif %}
-        <img loading="lazy" alt="{{ project.alt | escape }}" src="../assets/teaching/ml-2026/{{ project.image }}">
+        <img loading="lazy" decoding="async" width="{{ project.width }}" height="{{ project.height }}" alt="{{ project.alt | escape }}" src="../assets/teaching/ml-2026/{{ project.image }}">
         {% endif %}
         <span class="art-expand" aria-hidden="true">
           <svg viewBox="0 0 20 20"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg>

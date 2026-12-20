@@ -197,7 +197,7 @@ body:has(.art-viewer[open]) { overflow: hidden; }
 }
 .art-viewer-header button { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; }
 .art-viewer-header button:hover { color: var(--art-link); }
-.art-stage :is(video, img) { display: block; width: 100%; max-height: 75dvh; object-fit: contain; }
+.art-stage :is(video, img) { display: block; width: 100%; height: auto; max-height: 75dvh; object-fit: contain; }
 .art-stage .art-legend { font-size: 1em; }
 
 @media (min-width: 50rem) and (max-width: 59rem), (max-width: 40rem) {

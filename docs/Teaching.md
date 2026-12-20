@@ -1,4 +1,5 @@
 ---
+stylesheet: /assets/teaching/teaching.css
 title: Teaching
 nav_order: 6
 description: Courses, lecture materials and student projects at Inha University.
@@ -26,7 +27,6 @@ courses:
     youtube: https://www.youtube.com/watch?v=D6Nn7xszAx8&list=PLqCrLscdNVX9lmstqRoI6nd22Stwflmtx
 ---
 <div class="art-teaching">
-  <link rel="stylesheet" href="../assets/teaching/teaching.css">
   <h1>Teaching</h1>
   {% for course in page.courses %}
   <section class="art-course">

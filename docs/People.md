@@ -5,7 +5,7 @@ nav_order: 3
 ## Principal Investigator
 {: .mb-6}
 
-![JJW]({{ '/assets/images/JJW.jpg' | relative_url }}){: width="350" }
+<p><img src="{{ '/assets/images/optimized/JJW-350.webp' | relative_url }}" srcset="{{ '/assets/images/optimized/JJW-350.webp' | relative_url }} 350w, {{ '/assets/images/optimized/JJW-700.webp' | relative_url }} 700w, {{ '/assets/images/optimized/JJW-1050.webp' | relative_url }} 1050w" sizes="(max-width: 382px) calc(100vw - 2rem), 350px" width="350" height="312" alt="JJW" decoding="async" fetchpriority="high" /></p>
 
 Junwoo Jang
 {: .fs-6 .lh-tight}
